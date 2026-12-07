@@ -112,32 +112,6 @@
                 });
             }
         });
-
-        // Language switcher toggle
-        document.addEventListener('DOMContentLoaded', function() {
-            const langSwitcher = document.querySelector('.lang-switcher');
-            const langBtn = langSwitcher.querySelector('.lang-btn');
-            const langMenu = langSwitcher.querySelector('.lang-menu');
-
-            if (langSwitcher && langBtn && langMenu) {
-                langBtn.addEventListener('click', function(e) {
-                    e.stopPropagation();
-                    const isOpen = langSwitcher.classList.toggle('is-open');
-                    langBtn.setAttribute('aria-expanded', isOpen);
-                    langMenu.classList.toggle('is-open', isOpen);
-                });
-
-                // Fermer au clic en dehors
-                document.addEventListener('click', function(e) {
-                    if (langSwitcher.classList.contains('is-open') &&
-                        !langSwitcher.contains(e.target)) {
-                        langSwitcher.classList.remove('is-open');
-                        langBtn.setAttribute('aria-expanded', 'false');
-                        langMenu.classList.remove('is-open');
-                    }
-                });
-            }
-        });
     </script>
 
     <!-- ==================== PROGRESS BAR ==================== -->

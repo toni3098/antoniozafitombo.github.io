@@ -109,7 +109,7 @@ const projectData = {
             categories: ['web'],
             img: 'asset/meteoko.png',
             altKey: 'p8.alt',
-            link: 'https://meteoko.netlify.app/',
+            link: 'https://toni3098.github.io/meteoko.github.io/',
             external: true
         }
     };
