@@ -39,7 +39,7 @@
             <span></span><span></span><span></span>
         </button>
 
-        <!-- Mobile menu overlay -->
+        <!-- Mobile menu dropdown -->
         <div class="mobile-menu" id="mobile-menu" role="navigation" aria-label="Main menu">
             <ul class="nav-links">
                 <li><a href="../index.html#home" data-i18n="nav.home"><i class="fas fa-home" aria-hidden="true"></i><span>Home</span></a></li>
@@ -72,11 +72,11 @@
             const navLinks = document.querySelector('.nav-links');
 
             if (hamburger && mobileMenu) {
-                // Vérifier si on est en mobile d'abord
-                const isMobile = () => window.innerWidth < 768;
+                const isMobile = () => window.innerWidth <= 450;
 
                 hamburger.addEventListener('click', function(e) {
                     e.preventDefault();
+                    e.stopPropagation();
                     const isActive = hamburger.classList.toggle('active');
                     mobileMenu.classList.toggle('active', isActive);
                     hamburger.setAttribute('aria-expanded', isActive);
@@ -101,10 +101,16 @@
                     }
                 });
 
-                // Cacher le menu desktop au chargement si mobile
-                if (isMobile()) {
-                    // Le menu mobile est déjà affiché par défaut sur mobile
-                }
+                // Fermer le menu si clic en dehors
+                document.addEventListener('click', function(e) {
+                    if (hamburger.classList.contains('active') &&
+                        !hamburger.contains(e.target) &&
+                        !mobileMenu.contains(e.target)) {
+                        hamburger.classList.remove('active');
+                        mobileMenu.classList.remove('active');
+                        hamburger.setAttribute('aria-expanded', 'false');
+                    }
+                });
             }
         });
     </script>

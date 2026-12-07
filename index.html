@@ -38,7 +38,7 @@
             <span></span><span></span><span></span>
         </button>
 
-        <!-- Mobile menu overlay -->
+        <!-- Mobile menu dropdown -->
         <div class="mobile-menu" id="mobile-menu" role="navigation" aria-label="Main menu">
             <ul class="nav-links">
                 <li><a href="#home" data-i18n="nav.home"><i class="fas fa-home" aria-hidden="true"></i><span>Home</span></a></li>
@@ -71,8 +71,11 @@
             const navLinks = document.querySelector('.nav-links');
 
             if (hamburger && mobileMenu) {
+                const isMobile = () => window.innerWidth <= 450;
+
                 hamburger.addEventListener('click', function(e) {
                     e.preventDefault();
+                    e.stopPropagation();
                     const isActive = hamburger.classList.toggle('active');
                     mobileMenu.classList.toggle('active', isActive);
                     hamburger.setAttribute('aria-expanded', isActive);
@@ -94,6 +97,43 @@
                         hamburger.classList.remove('active');
                         mobileMenu.classList.remove('active');
                         hamburger.setAttribute('aria-expanded', 'false');
+                    }
+                });
+
+                // Fermer le menu si clic en dehors
+                document.addEventListener('click', function(e) {
+                    if (hamburger.classList.contains('active') &&
+                        !hamburger.contains(e.target) &&
+                        !mobileMenu.contains(e.target)) {
+                        hamburger.classList.remove('active');
+                        mobileMenu.classList.remove('active');
+                        hamburger.setAttribute('aria-expanded', 'false');
+                    }
+                });
+            }
+        });
+
+        // Language switcher toggle
+        document.addEventListener('DOMContentLoaded', function() {
+            const langSwitcher = document.querySelector('.lang-switcher');
+            const langBtn = langSwitcher.querySelector('.lang-btn');
+            const langMenu = langSwitcher.querySelector('.lang-menu');
+
+            if (langSwitcher && langBtn && langMenu) {
+                langBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const isOpen = langSwitcher.classList.toggle('is-open');
+                    langBtn.setAttribute('aria-expanded', isOpen);
+                    langMenu.classList.toggle('is-open', isOpen);
+                });
+
+                // Fermer au clic en dehors
+                document.addEventListener('click', function(e) {
+                    if (langSwitcher.classList.contains('is-open') &&
+                        !langSwitcher.contains(e.target)) {
+                        langSwitcher.classList.remove('is-open');
+                        langBtn.setAttribute('aria-expanded', 'false');
+                        langMenu.classList.remove('is-open');
                     }
                 });
             }
