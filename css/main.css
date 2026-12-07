@@ -168,6 +168,104 @@ address { font-style: normal; }
     transition: background var(--transition-base), box-shadow var(--transition-base);
 }
 
+.logo.centered {
+    display: block;
+    text-align: center;
+}
+
+/* Hamburger button for mobile */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 40px;
+    height: 40px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: 1002;
+}
+
+.hamburger span {
+    width: 24px;
+    height: 3px;
+    background: var(--fg-primary);
+    display: block;
+    border-radius: 2px;
+    transition: all var(--transition-base);
+}
+
+.hamburger span:nth-child(1) {
+    transform-origin: center;
+}
+
+.hamburger span:nth-child(2) {
+    width: 20px;
+    transform-origin: center;
+}
+
+.hamburger span:nth-child(3) {
+    transform-origin: center;
+}
+
+.hamburger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(4px, 4px);
+}
+
+.hamburger.active span:nth-child(2) {
+    opacity: 0;
+    width: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(4px, -4px);
+}
+
+/* Mobile menu overlay */
+.mobile-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(29, 36, 45, 0.98);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 1001;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--transition-base);
+    padding: 2rem;
+    text-align: center;
+}
+
+.mobile-menu.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.mobile-menu .nav-links {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-4);
+}
+
+.mobile-menu .nav-links a {
+    font-size: var(--fs-2xl);
+    padding: var(--space-3);
+    whitespace: nowrap;
+}
+
+.mobile-menu .nav-links a i {
+    margin-right: 10px;
+}
+
 .navbar.scrolled {
     background: rgba(29, 36, 45, 0.98);
     box-shadow: var(--shadow-md);
@@ -281,20 +379,25 @@ address { font-style: normal; }
     }
 }
 
-@media (max-width: 480px) {
+/* Hamburger visible à partir de 450px et moins */
+@media (max-width: 450px) {
     .nav-links {
-        gap: var(--space-1);
+        display: none;
     }
 
-    .nav-links a {
-        padding: var(--space-1) var(--space-2);
+    .hamburger {
+        display: flex;
+    }
+}
+
+/* Ajustements pour très petits écrans */
+@media (max-width: 450px) {
+    .navbar {
+        padding: 0 clamp(0.5rem, 2.5vw, 0.75rem);
     }
 
-    .nav-links a i {
-        font-size: var(--fs-xxl);
-        /* Icône toujours visible, centre verticalement */
-        margin: 0 auto;
-        display: block;
+    .logo {
+        font-size: clamp(1rem, 3.5vw, 1.15rem);
     }
 }
 

@@ -34,6 +34,21 @@
             <li><a href="../index.html#contact" data-i18n="nav.contact"><i class="fas fa-envelope" aria-hidden="true"></i><span>Contact</span></a></li>
         </ul>
 
+        <!-- Hamburger for mobile -->
+        <button class="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
+            <span></span><span></span><span></span>
+        </button>
+
+        <!-- Mobile menu overlay -->
+        <div class="mobile-menu" id="mobile-menu" role="navigation" aria-label="Main menu">
+            <ul class="nav-links">
+                <li><a href="../index.html#home" data-i18n="nav.home"><i class="fas fa-home" aria-hidden="true"></i><span>Home</span></a></li>
+                <li><a href="../index.html#about" data-i18n="nav.about"><i class="fas fa-user" aria-hidden="true"></i><span>About</span></a></li>
+                <li><a href="../index.html#portfolio" data-i18n="nav.portfolio"><i class="fas fa-briefcase" aria-hidden="true"></i><span>Portfolio</span></a></li>
+                <li><a href="../index.html#contact" data-i18n="nav.contact"><i class="fas fa-envelope" aria-hidden="true"></i><span>Contact</span></a></li>
+            </ul>
+        </div>
+
         <div class="nav-actions">
             <!-- Language switcher -->
             <div class="lang-switcher" role="group" aria-label="Language">
@@ -48,6 +63,51 @@
             </div>
         </div>
     </nav>
+
+    <script>
+        // Menu mobile toggle
+        document.addEventListener('DOMContentLoaded', function() {
+            const hamburger = document.querySelector('.hamburger');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const navLinks = document.querySelector('.nav-links');
+
+            if (hamburger && mobileMenu) {
+                // Vérifier si on est en mobile d'abord
+                const isMobile = () => window.innerWidth < 768;
+
+                hamburger.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const isActive = hamburger.classList.toggle('active');
+                    mobileMenu.classList.toggle('active', isActive);
+                    hamburger.setAttribute('aria-expanded', isActive);
+                });
+
+                // Fermer le menu quand on clique sur un lien
+                const mobileNavLinks = mobileMenu.querySelectorAll('a');
+                mobileNavLinks.forEach(link => {
+                    link.addEventListener('click', () => {
+                        hamburger.classList.remove('active');
+                        mobileMenu.classList.remove('active');
+                        hamburger.setAttribute('aria-expanded', 'false');
+                    });
+                });
+
+                // Fermer le menu avec Escape
+                document.addEventListener('keydown', function(e) {
+                    if (e.key === 'Escape' && hamburger.classList.contains('active')) {
+                        hamburger.classList.remove('active');
+                        mobileMenu.classList.remove('active');
+                        hamburger.setAttribute('aria-expanded', 'false');
+                    }
+                });
+
+                // Cacher le menu desktop au chargement si mobile
+                if (isMobile()) {
+                    // Le menu mobile est déjà affiché par défaut sur mobile
+                }
+            }
+        });
+    </script>
 
     <div class="scroll-progress" aria-hidden="true"></div>
 
