@@ -144,7 +144,7 @@ address { font-style: normal; }
     left: 0;
     height: 3px;
     background: linear-gradient(90deg, var(--accent), #a8e65d);
-    z-index: 10000;
+    z-index: 1005;
     transform-origin: left;
     transform: scaleX(0);
     box-shadow: 0 2px 10px var(--accent-glow);
@@ -161,13 +161,11 @@ address { font-style: normal; }
     align-items: center;
     justify-content: space-between;
     padding: 0 var(--container-padding);
-    z-index: 1000;
+    z-index: 1001;
     background: rgba(29, 36, 45, 0.9);
     backdrop-filter: blur(20px);
     border-bottom: 1px solid var(--border);
     transition: background var(--transition-base), box-shadow var(--transition-base);
-    position: relative; /* Pour le positionnement absolu du mobile-menu */
-    overflow: visible; /* Important : permet au dropdown de dépasser la hauteur */
 }
 
 .logo.centered {
@@ -510,14 +508,26 @@ address { font-style: normal; }
     visibility: hidden;
     transform: translateY(-8px);
     transition: all var(--transition-base);
-    z-index: 200;
+    z-index: 1003;
 }
 
-.lang-switcher:hover .lang-menu,
-.lang-switcher.is-open .lang-menu {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
+/* Desktop : hover conservé + toggle JS */
+@media (hover: hover) {
+    .lang-switcher:hover .lang-menu,
+    .lang-switcher.is-open .lang-menu {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile : PAS de hover, uniquement toggle JS (.is-open) */
+@media (hover: none) {
+    .lang-switcher.is-open .lang-menu {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
 }
 
 .lang-option {
@@ -2554,24 +2564,5 @@ html.js [data-reveal].is-visible {
     .project-badges,
     .project-tech-badges {
         gap: var(--space-1);
-    }
-}
-
-/* Desktop : ouverture au survol (hover: hover) + toggle JS */
-@media (hover: hover) {
-    .lang-switcher:hover .lang-menu,
-    .lang-switcher.is-open .lang-menu {
-        opacity: 1;
-        visibility: visible;
-        transform: translateY(0);
-    }
-}
-
-/* Mobile / tactile : ouverture uniquement par .is-open (pas de :hover qui reste collé) */
-@media (hover: none) {
-    .lang-switcher.is-open .lang-menu {
-        opacity: 1;
-        visibility: visible;
-        transform: translateY(0);
     }
 }
