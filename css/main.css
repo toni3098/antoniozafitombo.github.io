@@ -2556,3 +2556,22 @@ html.js [data-reveal].is-visible {
         gap: var(--space-1);
     }
 }
+
+/* Desktop : ouverture au survol (hover: hover) + toggle JS */
+@media (hover: hover) {
+    .lang-switcher:hover .lang-menu,
+    .lang-switcher.is-open .lang-menu {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile / tactile : ouverture uniquement par .is-open (pas de :hover qui reste collé) */
+@media (hover: none) {
+    .lang-switcher.is-open .lang-menu {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+}
