@@ -230,6 +230,7 @@ address { font-style: normal; }
     top: 100%;
     right: 0;
     min-width: 200px;
+    max-width: calc(100vw - 2rem);
     background: var(--bg-secondary);
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
@@ -511,6 +512,23 @@ address { font-style: normal; }
     z-index: 1003;
 }
 
+/* Responsive lang-menu pour petits écrans */
+@media (max-width: 480px) {
+    .lang-menu {
+        right: -8px; /* Légèrement débordant pour centrer */
+        min-width: 140px;
+    }
+}
+
+@media (max-width: 360px) {
+    .lang-menu {
+        right: -20px;
+        min-width: 120px;
+        padding: 6px;
+    }
+    .lang-option { padding: 8px 10px; font-size: var(--fs-xs); }
+}
+
 /* Desktop : hover conservé + toggle JS */
 @media (hover: hover) {
     .lang-switcher:hover .lang-menu,
@@ -673,7 +691,45 @@ html.js [data-reveal].is-visible {
 
 /* ---------- HERO SECTION ---------- */
 .hero {
-    padding: calc(var(--navbar-height) + 1rem) var(--container-padding) 1rem;
+    min-height: calc(100vh - var(--navbar-height));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: calc(var(--navbar-height) * 0.5) var(--container-padding) 1rem;
+    position: relative;
+}
+
+/* Mobile/tablette : placer le contenu en haut pour éviter le chevauchement */
+@media (max-width: 1024px) {
+    .hero {
+        min-height: 100vh;
+        padding: var(--navbar-height) var(--container-padding) 4rem;
+        justify-content: flex-start;
+    }
+    .hero-content {
+        align-items: center;
+        grid-template-columns: 1fr;
+        gap: var(--space-5);
+        text-align: center;
+    }
+    .hero-text { max-width: 600px; margin: 0 auto; }
+    .hero-visual { order: 1; }
+    .profile-frame { margin: 0 auto; }
+}
+
+@media (max-width: 520px) {
+    .hero {
+        padding: calc(var(--navbar-height) + 1rem) var(--container-padding) 4rem;
+    }
+    .hero-bio { font-size: var(--fs-xs); }
+}
+
+/* Zone critique 361-480px : plus d'espace pour scroll-indicator */
+@media (min-width: 361px) and (max-width: 480px) {
+    .hero {
+        padding-bottom: 5rem;
+    }
+    .hero-cta { gap: var(--space-3); margin-bottom: var(--space-4); }
 }
 
 .hero-bg {
@@ -725,8 +781,6 @@ html.js [data-reveal].is-visible {
     max-width: var(--container-max);
     margin: 0 auto;
     width: 100%;
-    flex: 1;
-    min-height: 0;
 }
 
 .hero-text { position: relative; }
@@ -2105,6 +2159,28 @@ html.js [data-reveal].is-visible {
     .footer-content { flex-direction: column; text-align: center; }
     .footer-links { gap: var(--space-2); flex-wrap: wrap; justify-content: center; }
     .footer { position: static; }
+}
+
+/* Très petits écrans (< 360px) - ajustements finaux */
+@media (max-width: 360px) {
+    :root { --container-padding: 0.875rem; }
+    .hero-name { font-size: clamp(1.75rem, 9vw, 2.5rem); }
+    .hero-role { font-size: clamp(1rem, 4vw, 1.25rem); }
+    .hero-tagline { font-size: var(--fs-xs); }
+    .hero-bio { font-size: var(--fs-xs); }
+    .hero-greeting { font-size: 0.55rem; padding: 3px 10px; }
+    .hero-cta { gap: var(--space-2); }
+    .btn { padding: var(--space-2) var(--space-3); font-size: var(--fs-xs); }
+    .scroll-indicator { display: none; } /* Cacher sur très petits écrans */
+    .profile-frame { width: 180px; height: 180px; }
+    .floating-cards { inset: -4px; }
+    .float-card { width: 30px; height: 30px; font-size: 10px; }
+    .floating-cards .card-3, .floating-cards .card-4 { display: none; }
+    .methods-row { gap: var(--space-2); }
+    .method-card { padding: var(--space-2); }
+    .filter-btn { padding: 4px 8px; font-size: 0.6rem; }
+    .lang-btn { padding: 6px; }
+    .lang-menu { min-width: 140px; }
 }
 
 /* ---------- PRINT STYLES ---------- */
